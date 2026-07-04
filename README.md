@@ -4,7 +4,7 @@ A responsive e-commerce web app built with Next.js, Tailwind CSS, and Zustand.
 
 ## Live Demo
 
-[View on Vercel](https://shopping-app.vercel.app)
+[View on Vercel](https://shopping-app-nine-theta.vercel.app/)
 
 ## Features
 
