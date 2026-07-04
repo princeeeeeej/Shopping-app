@@ -10,10 +10,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#002A5A] text-white py-5 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+    <footer className="bg-[#002A5A] text-white py-5 px-4 md:px-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
         <div>
-          <h3 className="text-xl font-semibold mb-5">Filters</h3>
+          <h3 className="text-xl font-semibold mb-5 justify-start">Filters</h3>
           <ul className="space-y-2 text-gray-300">
             {categories.map((cat) => (
               <li

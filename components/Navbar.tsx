@@ -16,9 +16,9 @@ export default function Navbar({
   const count = items.reduce((sum, i) => sum + i.quantity, 0);
   const router = useRouter();
   return (
-    <div className="flex justify-between items-center px-4 md:px-8 bg-[#0759A8] text-white min-h-[72px] sticky top-0 z-50">
+    <div className="flex justify-between items-center px-4 md:px-10 bg-[#0759A8] text-white min-h-[72px] sticky top-0 z-50">
       <Link href="/">
-        <div className="shrink-0 flex items-center">
+        <div className="shrink-0 flex items-center transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]">
           <Image src="/shopping.png" alt="logo" height={40} width={40} />
         </div>
       </Link>
@@ -34,7 +34,7 @@ export default function Navbar({
           />
         </div>
         <button
-          className="flex items-center gap-2 py-3 md:py-2 px-3 md:px-6 bg-[#002A5A] rounded-[8px] shrink-0 relative cursor-pointer"
+          className="flex items-center gap-2 py-3 md:py-2 px-3 md:px-6 bg-[#002A5A] rounded-[8px] shrink-0 relative cursor-pointer transition-all duration-300 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)] hover:bg-[#003B7A]"
           onClick={() => router.push("/cart")}
         >
           <ShoppingCart height={15} width={15} />

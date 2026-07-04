@@ -2,6 +2,7 @@
 import Image from "next/image"
 import Navbar from "@/components/Navbar"
 import { useCartStore } from "@/store/cartstore"
+import { ArrowLeft } from "lucide-react"
 
 export default function CartPage() {
   const { items, removeItem, updateQuantity } = useCartStore()
@@ -11,6 +12,10 @@ export default function CartPage() {
     <div>
       <Navbar />
       <div className="p-6 bg-gray-100 min-h-screen">
+        <button onClick={() => history.back()} className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 cursor-pointer">
+          <ArrowLeft size={18} />
+          <span className="text-sm">Back</span>
+        </button>
         <h1 className="text-2xl font-bold mb-6">Cart</h1>
         {items.length === 0 ? (
           <p className="text-gray-500">Cart empty.</p>
@@ -35,7 +40,7 @@ export default function CartPage() {
                       className="bg-gray-200 px-2 py-1 rounded">+</button>
                   </div>
                   <button onClick={() => removeItem(item.id)}
-                    className="text-red-500 text-sm ml-2">Remove</button>
+                    className="text-red-500 text-sm ml-2 cursor-pointer">Remove</button>
                 </div>
               ))}
             </div>
@@ -50,7 +55,7 @@ export default function CartPage() {
                 <span>Total</span>
                 <span>${total.toFixed(2)}</span>
               </div>
-              <button className="bg-[#0759A8] text-white w-full py-2 rounded-lg mt-4">
+              <button className="bg-[#0759A8] text-white w-full py-2 rounded-lg mt-4 cursor-pointer">
                 Checkout
               </button>
             </div>

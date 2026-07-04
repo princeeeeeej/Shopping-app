@@ -1,47 +1,39 @@
-import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import { CartStore } from "./types";
 
-interface CartItem {
-  id: number
-  title: string
-  price: number
-  image: string
-  quantity: number
-}
 
-interface CartStore {
-  items: CartItem[]
-  addItem: (item: Omit<CartItem, 'quantity'>) => void
-  removeItem: (id: number) => void
-  updateQuantity: (id: number, qty: number) => void
-}
 
 export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
       items: [],
 
-      addItem: (item) => {
-        const exists = get().items.find(i => i.id === item.id)
+      addItem: (item, qty = 1) => {
+        const exists = get().items.find((i) => i.id === item.id);
         if (exists) {
-          set(state => ({
-            items: state.items.map(i =>
-              i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
-            )
-          }))
+          set((state) => ({
+            items: state.items.map((i) =>
+              i.id === item.id ? { ...i, quantity: i.quantity + qty } : i,
+            ),
+          }));
         } else {
-          set(state => ({ items: [...state.items, { ...item, quantity: 1 }] }))
+          set((state) => ({
+            items: [...state.items, { ...item, quantity: qty }],
+          }));
         }
       },
 
       removeItem: (id) =>
-        set(state => ({ items: state.items.filter(i => i.id !== id) })),
+        set((state) => ({ items: state.items.filter((i) => i.id !== id) })),
 
       updateQuantity: (id, qty) =>
-        set(state => ({
-          items: state.items.map(i => i.id === id ? { ...i, quantity: qty } : i)
-        }))
+        set((state) => ({
+          items: state.items.map((i) =>
+            i.id === id ? { ...i, quantity: qty } : i,
+          ),
+        })),
     }),
-    { name: 'cart-storage' }
-  )
-)
+    { name: "cart-storage" },
+  ),
+);
