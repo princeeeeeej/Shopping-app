@@ -11,7 +11,7 @@ interface DataItem {
   image: string;
 }
 
-export default function ProductsGrid({products, setCartCounter}:{products: DataItem[], setCartCounter: React.Dispatch<React.SetStateAction<number>>}) {
+export default function ProductsGrid({products}:{products: DataItem[]}) {
   return (
     <div className="">
       <div className="mt-5">
@@ -23,7 +23,6 @@ export default function ProductsGrid({products, setCartCounter}:{products: DataI
               title={item.title}
               image={item.image}
               price={item.price}
-              setCartCounter={setCartCounter}
             />
           ))}
         </div>

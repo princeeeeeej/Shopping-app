@@ -1,3 +1,5 @@
+import { useCartStore } from "@/store/cartstore";
+import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 
 export default function ProductCard({
@@ -5,14 +7,19 @@ export default function ProductCard({
   title,
   price,
   image,
-  setCartCounter
+
 }: {
   id: number;
   title: string;
   price: number;
   image: string;
-  setCartCounter: React.Dispatch<React.SetStateAction<number>>
 }) {
+  const addItem = useCartStore((state) => state.addItem);
+  const updateQuantity = useCartStore((state) => state.updateQuantity);
+  const removeItem = useCartStore((state) => state.removeItem);
+  const items = useCartStore((state) => state.items);
+  const cartItem = items.find((i) => i.id === id);
+  const inCart = !!cartItem;
   return (
     <div className="p-4 flex flex-col gap-3 rounded-lg h-full">
       <div className="relative w-full h-[200px]">
@@ -21,9 +28,30 @@ export default function ProductCard({
       <div className="flex flex-col gap-2 flex-1">
         <h2 className="text-sm font-medium line-clamp-2 flex-1">{title}</h2>
         <p className="text-md font-bold">${price}</p>
-        <button className="bg-[#0759A8] px-4 py-2 rounded-[8px] text-white text-sm w-full" onClick={() => setCartCounter(prev => prev + 1)}>
-          Add to Cart
-        </button>
+        {inCart ? (
+          <div className="flex items-center justify-between gap-2 px-4 py-2 rounded-[8px] bg-green-600 text-white text-sm w-full">
+            <button onClick={() => {
+              if (cartItem.quantity <= 1) {
+                removeItem(id);
+              } else {
+                updateQuantity(id, cartItem.quantity - 1);
+              }
+            }}>
+              <Minus size={16}/>
+            </button>
+            <span>{cartItem.quantity} Added</span>
+            <button onClick={() => addItem({ id, title, price, image })}>
+              <Plus size={16}/>
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => addItem({ id, title, price, image })}
+            className="px-4 py-2 rounded-[8px] text-white text-sm w-full bg-[#0759A8]"
+          >
+            Add to Cart
+          </button>
+        )}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 "use client";
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ProductsGrid from "@/components/ProductsGrid";
 import Sidebar from "@/components/Sidebar";
@@ -19,7 +20,6 @@ export default function Home() {
   const [maxPrice, setMaxPrice] = useState(1000);
   const [search, setSearch] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [cartCounter, setCartCounter] = useState<number>(0);
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
@@ -33,8 +33,8 @@ export default function Home() {
     .filter((p) => p.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div>
-      <Navbar search={search} onSearch={setSearch} cart={cartCounter}/>
+    <div className="min-h-screen flex flex-col">
+      <Navbar search={search} onSearch={setSearch}/>
 
       <div className="md:hidden px-6 pt-4 bg-gray-100">
         <button
@@ -45,7 +45,7 @@ export default function Home() {
         </button>
       </div>
 
-      <div className="relative flex gap-6 p-6 bg-gray-100 min-h-screen">
+      <div className="relative flex gap-6 p-6 bg-gray-100 flex-1">
         <div
           className={`
             absolute z-40 top-0 left-6
@@ -65,10 +65,11 @@ export default function Home() {
           />
         </div>
         <div className="flex-1">
-          <h1 className="text-2xl font-bold mb-4">Product Listing</h1>
-          <ProductsGrid products={filtered}  setCartCounter={setCartCounter}/>
+          <h1 className="text-2xl font-bold mb-4">Product Listing</h1>  
+          <ProductsGrid products={filtered} />
         </div>
       </div>
+      <Footer/>
     </div>
   );
 }
